@@ -1,0 +1,7 @@
+Dataset,Total_Rows,Total_Columns,Missing_Columns_Count
+UN_Comtrade,84,47,3
+WorldBank_Prices,84,5,4
+Baltic_Dry_Index,84,7,1
+USD_INR,84,2,0
+India_Ports_Traffic,84,2,0
+Freight_Forecasting,84,5,0
