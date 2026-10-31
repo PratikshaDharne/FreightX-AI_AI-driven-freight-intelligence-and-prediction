@@ -1,0 +1,424 @@
+{
+ "validated_at": "2026-10-20 04:44:24",
+ "provenance": "synthetic",
+ "errors": [],
+ "warnings": [],
+ "checks": [
+  {
+   "check": "file exists: d1",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "schema: d1",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "duplicates: d1",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "file exists: d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "schema: d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "duplicates: d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range coal_australia_usd_t in d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range coking_coal_usd_t in d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range iron_ore_usd_t in d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "file exists: d3",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "schema: d3",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "duplicates: d3",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range bdi_avg in d3",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "file exists: d4",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "schema: d4",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "duplicates: d4",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range usd_inr_avg in d4",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "file exists: d5",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "schema: d5",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "duplicates: d5",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range utilisation_pct in d5",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range avg_waiting_days in d5",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "file exists: ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "schema: ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "duplicates: ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range freight_rate_usd_t in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range tc_cost_usd_t in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range coa_rate_usd_t in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range tc_hire_usd_day in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range transit_days in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range fixture_days in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "range tonnage in ship",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "month continuity: d1",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "month continuity: d2",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "month continuity: d3",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "month continuity: d4",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "month continuity: d5",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "target valid: freight_rate_usd_t",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "target valid: tc_cost_usd_t",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "target valid: transit_days",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "target valid: fixture_days",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "target valid: delayed",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "tonnage within vessel capacity",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "vessel fits port",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "known origins and ports",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "extreme freight-rate outliers (3x IQR), kept",
+   "passed": true,
+   "detail": "473 of 50000 rows"
+  },
+  {
+   "check": "no leakage: all market features observed before the shipment month",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "rows without lagged market data (dropped from training)",
+   "passed": true,
+   "detail": "127 of 5000 sampled rows"
+  }
+ ],
+ "passed": true,
+ "rows": {
+  "d1": 1008,
+  "d2": 84,
+  "d3": 84,
+  "d4": 84,
+  "d5": 504,
+  "ship": 50000
+ },
+ "files": [
+  {
+   "key": "d1",
+   "file": "Dataset UN Comtrade/comtrade_india_coal_imports_monthly_2018_2024.csv",
+   "rows": 1008,
+   "columns": [
+    "period",
+    "reporterISO",
+    "partner",
+    "flowCode",
+    "cargo_group",
+    "hs_code",
+    "qty_kt",
+    "netWgt_kg",
+    "primaryValue_usd",
+    "unit_value_usd_t"
+   ],
+   "sha256": "07d627397f4c58cb",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "d2",
+   "file": "DATASET2_worldbank prices/worldbank_commodity_prices_monthly_2018_2024.csv",
+   "rows": 84,
+   "columns": [
+    "month",
+    "coal_australia_usd_t",
+    "coal_south_africa_usd_t",
+    "coking_coal_usd_t",
+    "iron_ore_usd_t",
+    "energy_index"
+   ],
+   "sha256": "79a1b5d803768437",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "d3d",
+   "file": "DATASET3_baltic_dry_index/bdi_daily_2018_2024.csv",
+   "rows": 1827,
+   "columns": [
+    "date",
+    "bdi"
+   ],
+   "sha256": "6980de1b1b6e12fe",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "d3",
+   "file": "DATASET3_baltic_dry_index/bdi_monthly_2018_2024.csv",
+   "rows": 84,
+   "columns": [
+    "month",
+    "bdi_avg",
+    "bdi_min",
+    "bdi_max",
+    "bdi_end",
+    "bdi_vol_pct"
+   ],
+   "sha256": "16c6cf2fbd3d6431",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "d4",
+   "file": "DATASET4_usd_inr_monthly_2018_2024/usd_inr_monthly_2018_2024.csv",
+   "rows": 84,
+   "columns": [
+    "month",
+    "usd_inr_avg",
+    "usd_inr_high",
+    "usd_inr_low",
+    "usd_inr_mom_pct"
+   ],
+   "sha256": "048e982d007e3758",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "d5",
+   "file": "DATASET5_india_major_ports_coal_traffic_2018_2024/india_major_ports_coal_traffic_monthly_2018_2024.csv",
+   "rows": 504,
+   "columns": [
+    "month",
+    "port",
+    "coast",
+    "coal_imports_mt",
+    "coastal_coal_mt",
+    "total_coal_mt",
+    "capacity_mt",
+    "utilisation_pct",
+    "avg_waiting_days",
+    "berth_occupancy_pct",
+    "vessels_handled"
+   ],
+   "sha256": "94daf8739fee362e",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "d6",
+   "file": "DATASET6_final_freight_forecasting2018_2024/master_freight_forecasting_ready_2018_2024.csv",
+   "rows": 84,
+   "columns": [
+    "month",
+    "bdi_avg",
+    "bdi_vol_pct",
+    "usd_inr_avg",
+    "coal_australia_usd_t",
+    "coking_coal_usd_t",
+    "iron_ore_usd_t",
+    "energy_index",
+    "port_total_coal_mt",
+    "port_util_avg_pct",
+    "port_wait_avg_days",
+    "comtrade_qty_kt",
+    "comtrade_unit_value_usd_t",
+    "avg_freight_rate_usd_t",
+    "avg_tc_cost_usd_t",
+    "avg_tc_hire_usd_day",
+    "shipments",
+    "avg_transit_days",
+    "delay_rate"
+   ],
+   "sha256": "1220c55bedd1588e",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  },
+  {
+   "key": "ship",
+   "file": "DATASET6_final_freight_forecasting2018_2024/shipments_training_synthetic.csv",
+   "rows": 50000,
+   "columns": [
+    "month",
+    "origin",
+    "port",
+    "cargo_type",
+    "vessel_type",
+    "transport_mode",
+    "tonnage",
+    "distance_nm",
+    "annual_volume_ratio",
+    "freight_rate_usd_t",
+    "freight_total_usd",
+    "tc_hire_usd_day",
+    "tc_days",
+    "tc_cost_usd_t",
+    "coa_rate_usd_t",
+    "fixture_days",
+    "transit_days",
+    "delayed"
+   ],
+   "sha256": "bb41147335d568ed",
+   "provenance": "synthetic",
+   "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+   "coverage": "2018-01 to 2024-12"
+  }
+ ]
+}

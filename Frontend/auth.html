@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | FreightX AI</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+<div class="auth">
+  <aside class="art">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" width="38" height="38" alt=""><span>FreightX AI</span></a>
+    <div class="art-t">
+      <h2>Intelligence that moves freight forward.</h2>
+      <p>Predict freight costs, review shipment patterns and keep every prediction in one place.</p>
+    </div>
+    <svg class="waves" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q75 10 150 40T300 40T450 40T600 40V120H0Z" fill="rgba(99,199,217,.10)"/><path d="M0 70Q75 40 150 70T300 70T450 70T600 70V120H0Z" fill="rgba(99,199,217,.14)"/><path d="M0 98Q75 70 150 98T300 98T450 98T600 98V120H0Z" fill="rgba(23,107,135,.5)"/></svg>
+  </aside>
+
+  <main class="panel">
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabIn" aria-selected="true" aria-controls="formIn">Sign In</button>
+        <button role="tab" id="tabUp" aria-selected="false" aria-controls="formUp">Sign Up</button>
+      </div>
+
+      <form id="formIn" novalidate>
+        <h1>Welcome back</h1>
+        <p class="sub">Sign in to open your dashboard.</p>
+        <div class="alert" id="inAlert" role="alert" hidden></div>
+        <div class="field"><label for="inEmail">Email</label><input id="inEmail" type="email" autocomplete="email" placeholder="you@company.com"><span class="err"></span></div>
+        <div class="field"><label for="inPass">Password</label><div class="input-wrap"><input id="inPass" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="toggle" data-toggle="inPass" aria-label="Show password"></button></div><span class="err"></span></div>
+        <button class="btn btn-primary btn-block" type="submit" id="inBtn">Sign in</button>
+        <p class="switch">New to FreightX AI? <a href="#signup" data-go="up">Create an account</a></p>
+      </form>
+
+      <form id="formUp" novalidate hidden>
+        <h1>Create your account</h1>
+        <p class="sub">Free to start. You can predict freight cost right after signing up.</p>
+        <div class="alert" id="upAlert" role="alert" hidden></div>
+        <div class="field"><label for="upName">Full name</label><input id="upName" type="text" autocomplete="name" placeholder="Aarav Mehta"><span class="err"></span></div>
+        <div class="field"><label for="upEmail">Work email</label><input id="upEmail" type="email" autocomplete="email" placeholder="you@company.com"><span class="err"></span></div>
+        <div class="field"><label for="upPass">Password</label><div class="input-wrap"><input id="upPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="toggle" data-toggle="upPass" aria-label="Show password"></button></div><div class="meter" aria-hidden="true"><i></i></div><span class="hint" id="strength">Use 8+ characters with upper and lower case letters and a number.</span><span class="err"></span></div>
+        <div class="field"><label for="upPass2">Confirm password</label><input id="upPass2" type="password" autocomplete="new-password" placeholder="Repeat your password"><span class="err"></span></div>
+        <button class="btn btn-primary btn-block" type="submit" id="upBtn">Create account</button>
+        <p class="switch">Already registered? <a href="#signin" data-go="in">Sign in</a></p>
+      </form>
+    </div>
+    <a class="back" href="index.html">Back to home</a>
+  </main>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

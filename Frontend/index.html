@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreightX AI — AI-Driven Freight Intelligence and Prediction</title>
+<meta name="description" content="Predict freight costs, understand shipment patterns and turn logistics data into actionable insights with FreightX AI.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="sky"></div><div class="nsky"></div><div class="sun"></div><div class="stars" id="stars" aria-hidden="true"></div><div class="shoot" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+  <div class="clouds" aria-hidden="true"><i style="--t:8%;--s:1;--d:120s;--o:-5%"></i><i style="--t:16%;--s:.7;--d:160s;--o:35%"></i><i style="--t:5%;--s:1.2;--d:200s;--o:70%"></i></div>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" width="38" height="38" alt=""><span>FreightX AI</span></a>
+    <nav>
+      <div class="clock" id="clock" title="Current Indian Standard Time"><b id="clkT">--:--:-- --</b><small id="clkD">&nbsp;</small></div>
+      <button class="modebtn" id="modeBtn" type="button" aria-label="Switch to night view" aria-pressed="false" title="Switch to night view"></button>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a class="btn btn-ghost-light btn-sm" href="auth.html" data-auth-link>Sign in</a>
+    </nav>
+  </header>
+
+  <div class="copy" id="heroCopy">
+    <p class="kicker">SMARTER LOGISTICS. BETTER DECISIONS.</p>
+    <h1>FreightX AI — AI-Driven Freight Intelligence and Prediction</h1>
+    <h2 class="subhead">Navigate Freight with Intelligence.</h2>
+    <p class="lede">Predict freight costs, understand shipment patterns and turn logistics data into actionable insights with FreightX AI.</p>
+    <div class="cta">
+      <a class="btn btn-aqua" href="auth.html" id="getStarted">Get Started <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost-light" href="#features" id="exploreBtn">Explore Features</a>
+    </div>
+  </div>
+
+  <div class="ocean" aria-hidden="true">
+    <div class="nsea"></div>
+    <div class="glint"></div>
+    <svg class="wl w1" id="wl1" preserveAspectRatio="none"></svg>
+    <svg class="wl w2" id="wl2" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="sail" aria-hidden="true">
+    <div class="wake"><i></i></div>
+    <div class="ship"><svg id="shipSvg" viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg"></svg><div class="bow"></div></div>
+  </div>
+  <div class="lh" aria-hidden="true"><div class="lh-beam"></div>
+    <svg class="lh-svg" viewBox="0 0 120 230" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lhg" x1="0" x2="1"><stop offset="0" stop-color="#cfd8e2"/><stop offset=".5" stop-color="#f5f8fb"/><stop offset="1" stop-color="#9fb0c0"/></linearGradient><radialGradient id="lhl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient></defs>
+      <path d="M6 228Q14 196 40 190L84 190Q108 196 116 228Z" fill="#1b2430"/><path d="M20 228Q30 206 52 202L80 204Q98 210 106 228Z" fill="#2a3644"/>
+      <path d="M40 190L48 62H72L80 190Z" fill="url(#lhg)"/><path d="M42 168L78 168L77 150L43 150Z" fill="#c8362b"/><path d="M45 128L76 128L75 110L46 110Z" fill="#c8362b"/><path d="M47 90L74 90L73 72L48 72Z" fill="#c8362b"/>
+      <rect x="40" y="56" width="40" height="8" rx="2" fill="#2b3745"/><rect x="48" y="34" width="24" height="24" rx="3" fill="#ffe08a" opacity=".9"/><rect x="48" y="34" width="24" height="24" rx="3" fill="none" stroke="#2b3745" stroke-width="3"/><path d="M44 34L60 14L76 34Z" fill="#c8362b"/><rect x="58" y="6" width="4" height="10" fill="#2b3745"/>
+      <circle class="lh-lamp" cx="60" cy="46" r="34" fill="url(#lhl)"/><circle cx="60" cy="46" r="7" fill="#fffbe8"/></svg></div>
+  <div class="ocean front" aria-hidden="true">
+    <svg class="wl w3" id="wl3" preserveAspectRatio="none"></svg>
+    <svg class="wl w4" id="wl4" preserveAspectRatio="none"></svg>
+  </div>
+  <button class="skip" id="skipAnim" type="button">Skip animation</button>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap two">
+    <div class="intro">
+      <h2>One place to estimate, compare and understand freight cost.</h2>
+      <p>Built on your trade, port and market datasets, so every estimate comes from the same data your team already trusts.</p>
+    </div>
+    <ul class="flist">
+      <li><span class="fi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg></span><div><h3>Freight cost predictor</h3><p>Enter route, cargo, vessel and market inputs. Get a predicted rate, a total, and the factors behind it.</p></div></li>
+      <li><span class="fi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h3>Shipment analytics</h3><p>See cost distribution, route and mode comparisons, volume trends and the most expensive lanes.</p></div></li>
+      <li><span class="fi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg></span><div><h3>Prediction history</h3><p>Every prediction is saved with its inputs and time. Search it, sort it and export selected rows to CSV.</p></div></li>
+      <li><span class="fi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.3 7.8-8 9-4.7-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>Owner oversight</h3><p>Manage accounts, watch model health and review system logs from a separate owner dashboard.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>From inputs to a decision in three steps</h2>
+    <ol class="steps">
+      <li><b>Describe the shipment</b><span>Origin, destination, cargo, tonnage, vessel type and month.</span></li>
+      <li><b>Get the prediction</b><span>The trained model returns a freight rate, a total cost and the main drivers.</span></li>
+      <li><b>Compare and export</b><span>Review past predictions, filter analytics and download a report.</span></li>
+    </ol>
+    <a class="btn btn-primary" href="auth.html" data-auth-link>Create your account</a>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap"><span>FreightX AI</span><span>Intelligence that moves freight forward.</span></div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

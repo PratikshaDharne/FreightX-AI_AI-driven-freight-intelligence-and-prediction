@@ -1,0 +1,660 @@
+{
+  "name": "FreightX Charter Intelligence Models",
+  "version": "v2.1-20261020",
+  "selected_model": "Ridge",
+  "algorithm": "Ridge",
+  "target": "Freight rate under a voyage charter (USD per tonne)",
+  "trained_at": "2026-10-20 04:48:16",
+  "sklearn_version": "1.8.0",
+  "data_provenance": "synthetic",
+  "verified_real_data": false,
+  "training_file": "shipments_training_synthetic.csv",
+  "rows": {
+    "total": 42070,
+    "train": 29732,
+    "validation": 6244,
+    "test": 6094
+  },
+  "period": "2018-03 to 2024-12 (first months lost to publication lags)",
+  "scope": "Dry-bulk shipments by bulk carrier to East Coast of India ports. Container and multimodal freight are NOT modelled.",
+  "feature_lags_months": {
+    "d3": 1,
+    "d4": 1,
+    "d2": 1,
+    "d5": 1,
+    "d1": 2
+  },
+  "split": "Chronological: train 2018-2022, validation 2023, test 2024 (point models refit on train+validation; interval calibrated on 2023, checked on 2024)",
+  "candidates": {
+    "Ridge": {
+      "val": {
+        "mae": 2.3856,
+        "rmse": 3.3185,
+        "r2": 0.867,
+        "mape_pct": 8.522,
+        "median_ae": 1.7859
+      },
+      "fit_seconds": 0.7
+    },
+    "ExtraTrees": {
+      "val": {
+        "mae": 3.7857,
+        "rmse": 4.4762,
+        "r2": 0.758,
+        "mape_pct": 14.807,
+        "median_ae": 3.5508
+      },
+      "fit_seconds": 11.5
+    },
+    "RandomForest": {
+      "val": {
+        "mae": 6.4693,
+        "rmse": 7.3051,
+        "r2": 0.3554,
+        "mape_pct": 25.37,
+        "median_ae": 5.8628
+      },
+      "fit_seconds": 10.1
+    },
+    "GradientBoosting": {
+      "val": {
+        "mae": 3.3326,
+        "rmse": 4.5092,
+        "r2": 0.7544,
+        "mape_pct": 12.252,
+        "median_ae": 2.5612
+      },
+      "fit_seconds": 23.5
+    },
+    "HistGradientBoosting": {
+      "val": {
+        "mae": 3.7338,
+        "rmse": 4.8741,
+        "r2": 0.713,
+        "mape_pct": 14.049,
+        "median_ae": 2.9611
+      },
+      "params": {
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 31
+      }
+    },
+    "Ensemble(Ridge+ExtraTrees)": {
+      "val": {
+        "mae": 2.7666,
+        "rmse": 3.5862,
+        "r2": 0.8446,
+        "mape_pct": 10.203,
+        "median_ae": 2.2548
+      },
+      "members": [
+        "Ridge",
+        "ExtraTrees"
+      ]
+    }
+  },
+  "test_metrics": {
+    "mae": 2.1464,
+    "rmse": 2.8111,
+    "r2": 0.9148,
+    "mape_pct": 7.515,
+    "median_ae": 1.7134
+  },
+  "interval": {
+    "method": "conformalised quantile regression (calibrated on 2023, checked on 2024)",
+    "nominal": 0.8,
+    "coverage_test": 0.8942,
+    "adjust": 2.8109,
+    "mean_width": 9.711,
+    "calibration_rows": 6244
+  },
+  "intervals": {
+    "voyage": {
+      "method": "conformalised quantile regression (calibrated on 2023, checked on 2024)",
+      "nominal": 0.8,
+      "coverage_test": 0.8942,
+      "adjust": 2.8109,
+      "mean_width": 9.711,
+      "calibration_rows": 6244
+    },
+    "tc_cost": {
+      "method": "conformalised quantile regression (calibrated on 2023, checked on 2024)",
+      "nominal": 0.8,
+      "coverage_test": 0.86,
+      "adjust": 2.5754,
+      "mean_width": 8.57,
+      "calibration_rows": 6244
+    },
+    "coa": {
+      "method": "conformalised quantile regression (calibrated on 2023, checked on 2024)",
+      "nominal": 0.8,
+      "coverage_test": 0.8821,
+      "adjust": 2.3709,
+      "mean_width": 9.34,
+      "calibration_rows": 5080
+    }
+  },
+  "baselines": {
+    "voyage": {
+      "overall mean (2018-2023)": {
+        "mae": 6.9939,
+        "rmse": 9.6606,
+        "r2": -0.0057,
+        "mape_pct": 24.889,
+        "median_ae": 5.7932
+      },
+      "route x vessel historical mean (2018-2023)": {
+        "mae": 5.0848,
+        "rmse": 7.3018,
+        "r2": 0.4255,
+        "mape_pct": 17.323,
+        "median_ae": 3.9639
+      }
+    },
+    "tc_cost": {
+      "overall mean (2018-2023)": {
+        "mae": 6.7806,
+        "rmse": 9.4151,
+        "r2": -0.0055,
+        "mape_pct": 24.177,
+        "median_ae": 5.645
+      },
+      "route x vessel historical mean (2018-2023)": {
+        "mae": 4.9743,
+        "rmse": 7.1243,
+        "r2": 0.4243,
+        "mape_pct": 17.035,
+        "median_ae": 3.9461
+      }
+    },
+    "coa": {
+      "overall mean (2018-2023)": {
+        "mae": 6.6921,
+        "rmse": 9.2746,
+        "r2": -0.0057,
+        "mape_pct": 25.4,
+        "median_ae": 5.5361
+      },
+      "route x vessel historical mean (2018-2023)": {
+        "mae": 4.9036,
+        "rmse": 7.0863,
+        "r2": 0.4129,
+        "mape_pct": 17.803,
+        "median_ae": 3.8191
+      }
+    },
+    "transit": {
+      "overall mean (2018-2023)": {
+        "mae": 6.1494,
+        "rmse": 8.371,
+        "r2": -0.0153,
+        "mape_pct": 24.34,
+        "median_ae": 5.0627
+      },
+      "route x vessel historical mean (2018-2023)": {
+        "mae": 2.4421,
+        "rmse": 3.3038,
+        "r2": 0.8418,
+        "mape_pct": 9.719,
+        "median_ae": 1.7846
+      }
+    },
+    "fixture": {
+      "overall mean (2018-2023)": {
+        "mae": 1.1541,
+        "rmse": 1.4886,
+        "r2": -0.0062,
+        "mape_pct": 14.283,
+        "median_ae": 0.9661
+      },
+      "route x vessel historical mean (2018-2023)": {
+        "mae": 0.5932,
+        "rmse": 0.7968,
+        "r2": 0.7118,
+        "mape_pct": 7.389,
+        "median_ae": 0.4657
+      }
+    }
+  },
+  "skill_vs_baseline_pct": {
+    "voyage": 57.8,
+    "tc_cost": 57.1,
+    "coa": 55.8,
+    "transit": 17.6,
+    "fixture": -15.0
+  },
+  "recommendation_quality": {
+    "pairs": 8264,
+    "concordance": 0.9498,
+    "definition": "share of different-vessel-class shipment pairs (same route, cargo, month) whose realised rate order the model predicts correctly"
+  },
+  "transit_metrics": {
+    "test": {
+      "mae": 2.0128,
+      "rmse": 2.787,
+      "r2": 0.8875,
+      "mape_pct": 8.011,
+      "median_ae": 1.4518
+    }
+  },
+  "risk_metrics": {
+    "auc": 0.6369,
+    "brier": 0.2115,
+    "accuracy": 0.6792,
+    "f1": 0.3303,
+    "base_rate": 0.3307
+  },
+  "fixture_metrics": {
+    "test": {
+      "mae": 0.6822,
+      "rmse": 0.848,
+      "r2": 0.6735,
+      "mape_pct": 8.938,
+      "median_ae": 0.6046
+    }
+  },
+  "feature_importance": [
+    {
+      "key": "size",
+      "label": "Shipment Size and Season",
+      "dataset": "Shipment inputs",
+      "delta_rmse": 23.8598,
+      "importance": 0.4521
+    },
+    {
+      "key": "cargo",
+      "label": "Cargo and Vessel Class",
+      "dataset": "Shipment inputs",
+      "delta_rmse": 12.3582,
+      "importance": 0.2342
+    },
+    {
+      "key": "route",
+      "label": "Route Distance",
+      "dataset": "Route table",
+      "delta_rmse": 8.0432,
+      "importance": 0.1524
+    },
+    {
+      "key": "bdi",
+      "label": "Baltic Dry Index Market Volatility",
+      "dataset": "Dataset 3 (Baltic Exchange)",
+      "delta_rmse": 5.7487,
+      "importance": 0.1089
+    },
+    {
+      "key": "wb",
+      "label": "Global Price Benchmark",
+      "dataset": "Dataset 2 (World Bank)",
+      "delta_rmse": 2.0523,
+      "importance": 0.0389
+    },
+    {
+      "key": "port",
+      "label": "Port Congestion / Traffic Volume",
+      "dataset": "Dataset 5 (Major ports)",
+      "delta_rmse": 0.4236,
+      "importance": 0.008
+    },
+    {
+      "key": "trade",
+      "label": "Bilateral Trade Flow",
+      "dataset": "Dataset 1 (UN Comtrade)",
+      "delta_rmse": 0.2788,
+      "importance": 0.0053
+    },
+    {
+      "key": "fx",
+      "label": "Currency Fluctuation USD/INR",
+      "dataset": "Dataset 4 (RBI/EXINUS)",
+      "delta_rmse": 0.0095,
+      "importance": 0.0002
+    }
+  ],
+  "importance_basis": "Grouped permutation importance on a random sample of shipments across the training period",
+  "features": [
+    "distance_nm",
+    "tonnage",
+    "month_sin",
+    "month_cos",
+    "is_cyclone",
+    "is_monsoon",
+    "bdi",
+    "bdi_vol",
+    "bdi_mom",
+    "bdi_trend3",
+    "usd_inr",
+    "usd_inr_mom",
+    "wb_price",
+    "wb_price_mom",
+    "wb_trend3",
+    "wb_energy_index",
+    "energy_trend3",
+    "port_traffic_mt",
+    "port_util_pct",
+    "port_wait_days",
+    "comtrade_flow_kt",
+    "comtrade_unit_value",
+    "v_capacity",
+    "v_speed",
+    "v_burn",
+    "v_hire",
+    "sea_days",
+    "utilisation",
+    "hire_proxy",
+    "fuel_proxy",
+    "hire_days_per_t",
+    "origin",
+    "port",
+    "cargo_type",
+    "vessel_type"
+  ],
+  "coa_features": [
+    "distance_nm",
+    "tonnage",
+    "month_sin",
+    "month_cos",
+    "is_cyclone",
+    "is_monsoon",
+    "bdi",
+    "bdi_vol",
+    "bdi_mom",
+    "bdi_trend3",
+    "usd_inr",
+    "usd_inr_mom",
+    "wb_price",
+    "wb_price_mom",
+    "wb_trend3",
+    "wb_energy_index",
+    "energy_trend3",
+    "port_traffic_mt",
+    "port_util_pct",
+    "port_wait_days",
+    "comtrade_flow_kt",
+    "comtrade_unit_value",
+    "v_capacity",
+    "v_speed",
+    "v_burn",
+    "v_hire",
+    "sea_days",
+    "utilisation",
+    "hire_proxy",
+    "fuel_proxy",
+    "hire_days_per_t",
+    "origin",
+    "port",
+    "cargo_type",
+    "vessel_type",
+    "annual_volume_ratio"
+  ],
+  "raw_features": [
+    "distance_nm",
+    "tonnage",
+    "month_sin",
+    "month_cos",
+    "is_cyclone",
+    "is_monsoon",
+    "bdi",
+    "bdi_vol",
+    "bdi_mom",
+    "bdi_trend3",
+    "usd_inr",
+    "usd_inr_mom",
+    "wb_price",
+    "wb_price_mom",
+    "wb_trend3",
+    "wb_energy_index",
+    "energy_trend3",
+    "port_traffic_mt",
+    "port_util_pct",
+    "port_wait_days",
+    "comtrade_flow_kt",
+    "comtrade_unit_value",
+    "origin",
+    "port",
+    "cargo_type",
+    "vessel_type"
+  ],
+  "training_ranges": {
+    "distance_nm": [
+      2768.0,
+      12045.655
+    ],
+    "tonnage": [
+      16000.0,
+      166000.0
+    ],
+    "bdi": [
+      679.0,
+      5085.8
+    ],
+    "bdi_vol": [
+      1.95,
+      13.53
+    ],
+    "bdi_mom": [
+      -29.146,
+      39.371
+    ],
+    "bdi_trend3": [
+      -29.734,
+      30.093
+    ],
+    "usd_inr": [
+      64.127,
+      85.024
+    ],
+    "usd_inr_mom": [
+      -2.218,
+      2.281
+    ],
+    "wb_price": [
+      50.98,
+      761.18
+    ],
+    "wb_price_mom": [
+      -15.597,
+      33.054
+    ],
+    "wb_trend3": [
+      -13.657,
+      21.511
+    ],
+    "wb_energy_index": [
+      73.68,
+      229.69
+    ],
+    "energy_trend3": [
+      -8.576,
+      15.513
+    ],
+    "port_traffic_mt": [
+      1.195,
+      7.497
+    ],
+    "port_util_pct": [
+      50.8,
+      90.14
+    ],
+    "port_wait_days": [
+      0.78,
+      8.83
+    ],
+    "comtrade_flow_kt": [
+      171.745,
+      9788.8
+    ],
+    "comtrade_unit_value": [
+      45.15,
+      556.3262
+    ]
+  },
+  "data_prep": {
+    "rows_in_file": 50000,
+    "bulk_rows": 43056,
+    "rows_used": 42070,
+    "dropped_no_lagged_data": 986
+  },
+  "validation_summary": {
+    "passed": true,
+    "checks": 48,
+    "warnings": []
+  },
+  "groups": {
+    "wb": {
+      "label": "Global Price Benchmark",
+      "dataset": "Dataset 2 (World Bank)",
+      "cols": [
+        "wb_price",
+        "wb_price_mom",
+        "wb_trend3",
+        "wb_energy_index",
+        "energy_trend3"
+      ]
+    },
+    "bdi": {
+      "label": "Baltic Dry Index Market Volatility",
+      "dataset": "Dataset 3 (Baltic Exchange)",
+      "cols": [
+        "bdi",
+        "bdi_vol",
+        "bdi_mom",
+        "bdi_trend3"
+      ]
+    },
+    "fx": {
+      "label": "Currency Fluctuation USD/INR",
+      "dataset": "Dataset 4 (RBI/EXINUS)",
+      "cols": [
+        "usd_inr",
+        "usd_inr_mom"
+      ]
+    },
+    "port": {
+      "label": "Port Congestion / Traffic Volume",
+      "dataset": "Dataset 5 (Major ports)",
+      "cols": [
+        "port_traffic_mt",
+        "port_util_pct",
+        "port_wait_days"
+      ]
+    },
+    "trade": {
+      "label": "Bilateral Trade Flow",
+      "dataset": "Dataset 1 (UN Comtrade)",
+      "cols": [
+        "comtrade_flow_kt",
+        "comtrade_unit_value"
+      ]
+    },
+    "route": {
+      "label": "Route Distance",
+      "dataset": "Route table",
+      "cols": [
+        "distance_nm",
+        "origin",
+        "port"
+      ]
+    },
+    "cargo": {
+      "label": "Cargo and Vessel Class",
+      "dataset": "Shipment inputs",
+      "cols": [
+        "cargo_type",
+        "vessel_type"
+      ]
+    },
+    "size": {
+      "label": "Shipment Size and Season",
+      "dataset": "Shipment inputs",
+      "cols": [
+        "tonnage",
+        "month_sin",
+        "month_cos",
+        "is_cyclone",
+        "is_monsoon"
+      ]
+    }
+  },
+  "models": {
+    "voyage": {
+      "target": "freight_rate_usd_t",
+      "selected": "Ridge",
+      "test": {
+        "mae": 2.1464,
+        "rmse": 2.8111,
+        "r2": 0.9148,
+        "mape_pct": 7.515,
+        "median_ae": 1.7134
+      }
+    },
+    "tc_cost": {
+      "target": "tc_cost_usd_t",
+      "selected": "Ridge",
+      "test": {
+        "mae": 2.134,
+        "rmse": 2.7835,
+        "r2": 0.9121,
+        "mape_pct": 7.501,
+        "median_ae": 1.7161
+      }
+    },
+    "tc_hire": {
+      "target": "tc_hire_usd_day",
+      "selected": "HistGradientBoosting",
+      "test": {
+        "mae": 1731.2229,
+        "rmse": 2307.3966,
+        "r2": 0.8748,
+        "mape_pct": 11.023,
+        "median_ae": 1329.8428
+      }
+    },
+    "coa": {
+      "target": "coa_rate_usd_t",
+      "selected": "Ridge",
+      "test": {
+        "mae": 2.1677,
+        "rmse": 2.8411,
+        "r2": 0.9056,
+        "mape_pct": 8.048,
+        "median_ae": 1.718
+      }
+    },
+    "transit": {
+      "target": "transit_days",
+      "selected": "ExtraTrees",
+      "test": {
+        "mae": 2.0128,
+        "rmse": 2.787,
+        "r2": 0.8875,
+        "mape_pct": 8.011,
+        "median_ae": 1.4518
+      }
+    },
+    "fixture": {
+      "target": "fixture_days",
+      "selected": "HistGradientBoosting",
+      "test": {
+        "mae": 0.6822,
+        "rmse": 0.848,
+        "r2": 0.6735,
+        "mape_pct": 8.938,
+        "median_ae": 0.6046
+      }
+    },
+    "risk": {
+      "target": "delayed",
+      "selected": "HistGradientBoosting + isotonic calibration",
+      "test": {
+        "auc": 0.6369,
+        "brier": 0.2115,
+        "accuracy": 0.6792,
+        "f1": 0.3303,
+        "base_rate": 0.3307
+      }
+    }
+  },
+  "model_file": "freightx_v2_models.joblib",
+  "training_seconds": 236
+}

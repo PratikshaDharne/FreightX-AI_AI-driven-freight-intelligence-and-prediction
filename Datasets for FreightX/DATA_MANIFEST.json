@@ -1,0 +1,172 @@
+{
+  "version": "synthetic-demo-1",
+  "created": "2026-10-19 13:03:18",
+  "note": "SIMULATED data. Replace with real observations and set provenance to \"real\" per file after validation.",
+  "files": [
+    {
+      "key": "d1",
+      "file": "Dataset UN Comtrade/comtrade_india_coal_imports_monthly_2018_2024.csv",
+      "rows": 1008,
+      "columns": [
+        "period",
+        "reporterISO",
+        "partner",
+        "flowCode",
+        "cargo_group",
+        "hs_code",
+        "qty_kt",
+        "netWgt_kg",
+        "primaryValue_usd",
+        "unit_value_usd_t"
+      ],
+      "sha256": "07d627397f4c58cb",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "d2",
+      "file": "DATASET2_worldbank prices/worldbank_commodity_prices_monthly_2018_2024.csv",
+      "rows": 84,
+      "columns": [
+        "month",
+        "coal_australia_usd_t",
+        "coal_south_africa_usd_t",
+        "coking_coal_usd_t",
+        "iron_ore_usd_t",
+        "energy_index"
+      ],
+      "sha256": "79a1b5d803768437",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "d3d",
+      "file": "DATASET3_baltic_dry_index/bdi_daily_2018_2024.csv",
+      "rows": 1827,
+      "columns": [
+        "date",
+        "bdi"
+      ],
+      "sha256": "6980de1b1b6e12fe",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "d3",
+      "file": "DATASET3_baltic_dry_index/bdi_monthly_2018_2024.csv",
+      "rows": 84,
+      "columns": [
+        "month",
+        "bdi_avg",
+        "bdi_min",
+        "bdi_max",
+        "bdi_end",
+        "bdi_vol_pct"
+      ],
+      "sha256": "16c6cf2fbd3d6431",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "d4",
+      "file": "DATASET4_usd_inr_monthly_2018_2024/usd_inr_monthly_2018_2024.csv",
+      "rows": 84,
+      "columns": [
+        "month",
+        "usd_inr_avg",
+        "usd_inr_high",
+        "usd_inr_low",
+        "usd_inr_mom_pct"
+      ],
+      "sha256": "048e982d007e3758",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "d5",
+      "file": "DATASET5_india_major_ports_coal_traffic_2018_2024/india_major_ports_coal_traffic_monthly_2018_2024.csv",
+      "rows": 504,
+      "columns": [
+        "month",
+        "port",
+        "coast",
+        "coal_imports_mt",
+        "coastal_coal_mt",
+        "total_coal_mt",
+        "capacity_mt",
+        "utilisation_pct",
+        "avg_waiting_days",
+        "berth_occupancy_pct",
+        "vessels_handled"
+      ],
+      "sha256": "94daf8739fee362e",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "d6",
+      "file": "DATASET6_final_freight_forecasting2018_2024/master_freight_forecasting_ready_2018_2024.csv",
+      "rows": 84,
+      "columns": [
+        "month",
+        "bdi_avg",
+        "bdi_vol_pct",
+        "usd_inr_avg",
+        "coal_australia_usd_t",
+        "coking_coal_usd_t",
+        "iron_ore_usd_t",
+        "energy_index",
+        "port_total_coal_mt",
+        "port_util_avg_pct",
+        "port_wait_avg_days",
+        "comtrade_qty_kt",
+        "comtrade_unit_value_usd_t",
+        "avg_freight_rate_usd_t",
+        "avg_tc_cost_usd_t",
+        "avg_tc_hire_usd_day",
+        "shipments",
+        "avg_transit_days",
+        "delay_rate"
+      ],
+      "sha256": "1220c55bedd1588e",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    },
+    {
+      "key": "ship",
+      "file": "DATASET6_final_freight_forecasting2018_2024/shipments_training_synthetic.csv",
+      "rows": 50000,
+      "columns": [
+        "month",
+        "origin",
+        "port",
+        "cargo_type",
+        "vessel_type",
+        "transport_mode",
+        "tonnage",
+        "distance_nm",
+        "annual_volume_ratio",
+        "freight_rate_usd_t",
+        "freight_total_usd",
+        "tc_hire_usd_day",
+        "tc_days",
+        "tc_cost_usd_t",
+        "coa_rate_usd_t",
+        "fixture_days",
+        "transit_days",
+        "delayed"
+      ],
+      "sha256": "bb41147335d568ed",
+      "provenance": "synthetic",
+      "source": "Backend/ml/generate_datasets.py (seeded simulator)",
+      "coverage": "2018-01 to 2024-12"
+    }
+  ]
+}
