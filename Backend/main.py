@@ -1,5 +1,7 @@
-"""FreightX AI backend.   Run from the project root:   python -m uvicorn Backend.main:app --reload --port 8010
-Serves the API and (for convenience) the Frontend folder at http://127.0.0.1:8000/"""
+"""FreightX AI backend.
+Run from the project root:
+python -m uvicorn Backend.main:app --host 127.0.0.1 --port 8010
+Serves the API and Frontend at http://127.0.0.1:8010/"""
 import threading
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request

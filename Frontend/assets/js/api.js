@@ -6,7 +6,7 @@
     try{
       var res=await fetch(C.API_BASE_URL+path,{method:method,headers:Object.assign({'Content-Type':'application/json'},s&&s.token?{Authorization:'Bearer '+s.token}:{}),body:body!==undefined?JSON.stringify(body):undefined,signal:ctrl.signal});
       clearTimeout(to);return res;
-    }catch(e){clearTimeout(to);var er=new Error('Cannot reach the FreightX AI server. Start the backend with: python -m uvicorn Backend.main:app --port 8000');er.network=true;throw er}
+    }catch(e){clearTimeout(to);var er=new Error('Cannot reach the FreightX AI server. Start the backend with: python -m uvicorn Backend.main:app --port 8000');var er=new Error('Cannot reach the FreightX AI server. Start the backend with: python -m uvicorn Backend.main:app --host 127.0.0.1 --port 8010');er.network=true;throw er}
   }
   async function call(method,path,body){
     var res=await req(method,path,body),data=null;try{data=await res.json()}catch(e){}

@@ -1,5 +1,22 @@
+
 @echo off
-REM FreightX AI: start the backend (it also serves the website at http://127.0.0.1:8010)
 cd /d "%~dp0"
-python -m Database.init_db
-python -m uvicorn Backend.main:app --host 127.0.0.1 --port 8010
+
+if not exist ".venv\Scripts\python.exe" (
+    echo ERROR: Virtual environment not found.
+    echo Create it using: python -m venv .venv
+    pause
+    exit /b 1
+)
+
+".venv\Scripts\python.exe" -m Database.init_db
+
+if errorlevel 1 (
+    echo Database initialization failed.
+    pause
+    exit /b 1
+)
+
+".venv\Scripts\python.exe" -m uvicorn Backend.main:app --host 127.0.0.1 --port 8010
+
+pause
