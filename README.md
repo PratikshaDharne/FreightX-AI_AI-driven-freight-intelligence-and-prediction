@@ -49,7 +49,6 @@ India imports coal and other bulk raw materials by sea. A buyer must decide **wh
 - 🌀 **Port congestion and weather**: monsoon (Jun to Sep) and cyclone season (Oct to Dec) cause delays
 - 🧮 **Too many combinations**: 4 vessel classes × 3 charter types × 6 ports × 6 origins
 
-> Reference: **SIH26006**, Ministry of Steel, SAIL: *an intelligent freight forecasting model for optimised vessel chartering and bulk cargo procurement from overseas to the East Coast of India.*
 
 ## 💡 Proposed Solution
 
