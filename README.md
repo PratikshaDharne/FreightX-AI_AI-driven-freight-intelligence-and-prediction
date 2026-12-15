@@ -384,17 +384,5 @@ FreightX AI turns scattered market and operational data into a practical decisio
 
 ---
 
-## 👥 Team
 
-<h3 align="center">🚢 CargoCoders</h3>
 
-<table align="center">
-  <tr><th>#</th><th>Member</th></tr>
-  <tr><td align="center">1</td><td><b>Pratiksha Dharne</b></td></tr>
-  <tr><td align="center">2</td><td><b>Sakshi Waghule</b></td></tr>
-  <tr><td align="center">3</td><td><b>Komal Ghadge</b></td></tr>
-</table>
-
-<p align="center"><b>Virtual Python Data Science Batch</b></p>
-
-<p align="center"><sub>Made with ❤️ by Team CargoCoders · Thank you for visiting!</sub></p>
