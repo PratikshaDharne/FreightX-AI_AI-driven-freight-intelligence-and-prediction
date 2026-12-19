@@ -111,6 +111,8 @@ User form  ->  API (JWT check)  ->  Data store builds lagged market context
 
 ## 🧰 Tech Stack
 
+Everything below is taken from `requirements.txt` and the actual `import` statements in the code.
+
 ### Languages and web
 <img src="docs/badges/python.svg" alt="Python" height="26"/>
 <img src="docs/badges/javascript.svg" alt="JavaScript" height="26"/>
@@ -141,7 +143,30 @@ User form  ->  API (JWT check)  ->  Data store builds lagged market context
 ### Tooling
 <img src="docs/badges/git.svg" alt="Git" height="26"/>
 <img src="docs/badges/github.svg" alt="GitHub" height="26"/>
-<img src="docs/badges/vs-code.svg" alt="VS Code" height="26"/>
+
+### What each technology is used for
+
+| Technology | Where it is used in the project |
+|---|---|
+| **Python 3.11+** | All backend, ML and EDA code |
+| **FastAPI + Uvicorn** | REST API (`Backend/main.py`, 7 routers); the same server also hosts the website files |
+| **Pydantic** (comes with FastAPI) | Request validation in `Backend/schemas.py` |
+| **HTML, CSS, JavaScript** (no framework) | Four pages and the scripts in `Frontend/assets/js` (`user-app.js`, `owner-app.js`, `charts.js`, ...) |
+| **scikit-learn 1.8.0** | Ridge, ExtraTrees, HistGradientBoosting, quantile regression, isotonic calibration, preprocessing, and `TfidfVectorizer` for the chatbot |
+| **pandas, NumPy** | Data loading, feature building, numeric work |
+| **joblib** | Saves and loads the trained model file `freightx_v2_models.joblib` |
+| **Matplotlib** | Charts in the EDA script (`EDA/run_freight_eda.py`) |
+| **SciPy** | Listed in `requirements.txt`; it is a dependency of scikit-learn and is not imported directly by project code |
+| **MySQL + PyMySQL** | Stores 10 tables (users, predictions, recommendations, feedback, reward records, RL policy versions, chat messages, news items, news sources, audit logs). SQLite exists only for quick offline tests (`DB_BACKEND=sqlite`) |
+| **PyJWT + scrypt** | Login tokens (`TOKEN_HOURS`, default 12) and password hashing with `hashlib.scrypt` (`Backend/security.py`) |
+| **ReportLab** | PDF reports (`Backend/services/report_service.py`) |
+| **requests** | Fetches RSS maritime news feeds and calls the Groq API |
+| **python-dotenv** | Reads settings from `.env` |
+| **Groq** (`llama-3.3-70b-versatile`, optional) | Only rewrites answers that Xkai already retrieved from project data; the chatbot works without a key |
+| **TF-IDF retrieval** | Xkai finds the right facts in `Backend/knowledge/rules.md` |
+| **RSS** | Live maritime news (refreshed every `NEWS_TTL_MINUTES`, default 20) |
+
+> Streamlit, Flask, Docker, React and a deep-learning library are **not** used.
 
 ---
 
@@ -149,16 +174,20 @@ User form  ->  API (JWT check)  ->  Data store builds lagged market context
 
 ### Original collected files (real sources)
 
+Folders in the repository: `Dataset UN Comtrade/`, `DATASET2_worldbank prices/`, `DATASET3_baltic_dry_index/`, `DATASET4_usd_inr_monthly_2018_2024/`, `DATASET5_india_major_ports_coal_traffic_2018_2024/`, `DATASET6_final_freight_forecasting2018_2024/`.
+
 | # | Dataset | Content |
 |---|---|---|
-| 1 | **UN Comtrade** | India coal imports (HS 2701) by partner country, 2018 to 2024 |
-| 2 | **World Bank prices** | Monthly crude oil and Australian coal prices |
+| 1 | **UN Comtrade** | India coal imports (HS 2701) by partner country, 2018 to 2024 (7 CSV downloads) |
+| 2 | **World Bank prices** | Monthly Brent crude oil and Australian coal prices (the simulated master table also carries coking coal and iron ore columns) |
 | 3 | **Baltic Dry Index** | Monthly BDI history |
 | 4 | **USD/INR** | Monthly exchange rate (FRED EXINUS) |
 | 5 | **Indian major ports** | Monthly coal traffic in million tonnes |
 | 6 | **Forecasting base** | Monthly table with monsoon index and port disruption risk |
 
 ### Simulated datasets used for training (`Datasets for FreightX/`)
+
+This folder also holds `DATA_MANIFEST.json` and `README_SCHEMA.md`.
 
 | File | Rows |
 |---|---|
@@ -256,7 +285,7 @@ Other components:
 ```text
 FreightX-AI/
 ├── README.md
-├── requirements.txt · .env.example · run_project.sh · run_project.bat
+├── requirements.txt · .env.example · .gitignore · run_project.sh · run_project.bat
 ├── Freight_Forecasting_Project.docx      # problem brief and plan
 ├── Backend/
 │   ├── main.py                # app start-up, routers, static hosting
@@ -273,12 +302,13 @@ FreightX-AI/
 │   │                          # features, ensemble, train_model
 │   ├── knowledge/rules.md     # facts for the Xkai chatbot
 │   ├── artifacts/             # trained model + JSON reports
-│   └── tests/                 # test_acceptance.py
+│   └── tests/                 # test_acceptance.py (15 end-to-end tests)
 ├── Database/                  # schema.sql, init_db.py
 ├── Frontend/                  # index, auth, dashboard, owner (.html)
 │   └── assets/                # css/, js/, img/
 ├── EDA/                       # run_freight_eda.py, output_reports/
-├── Datasets for FreightX/     # simulated datasets + manifest
+├── Datasets for FreightX/     # simulated datasets + DATA_MANIFEST.json + README_SCHEMA.md
+├── Datasets for FreighX/      # older copy of the dataset folders (typo in name, can be deleted)
 └── Dataset UN Comtrade/, DATASET2 ... DATASET6   # original collected files
 ```
 
@@ -286,7 +316,7 @@ FreightX-AI/
 
 ## 🚀 How to Run
 
-**Requirements:** Python 3.11+ (3.12 recommended) and a running MySQL server.
+**Requirements:** Python 3.11+ (3.12 recommended) and a running MySQL server. `Database.init_db` creates the database, the tables and the owner account.
 
 **1. Create a virtual environment and install packages**
 
@@ -300,18 +330,30 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**2. Configure settings.** Copy `.env.example` to `.env` and edit it:
+**2. Configure settings.** Copy `.env.example` to `.env` (project root) and edit it. At minimum set the MySQL password and a long `JWT_SECRET`:
 
 ```env
+DB_BACKEND=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_NAME=freightx_ai_v2
 JWT_SECRET=put-a-long-random-string-here
+TOKEN_HOURS=12
 OWNER_EMAIL=owner@freightx.ai
 OWNER_PASSWORD=Owner@12345
-GROQ_API_KEY=            # optional, enables the Xkai LLM answers
+OWNER_NAME=FreightX Owner
+GROQ_API_KEY=                          # optional, enables Xkai LLM wording
+GROQ_MODEL=llama-3.3-70b-versatile
+W_COST=0.5                             # Balanced profile weights (must add up to 1)
+W_TIME=0.2
+W_RISK=0.3
+RISK_COST_TOLERANCE=0.25
+RL_EPSILON=0.25
+RL_MIN_SAMPLES=30
+RL_MIN_IMPROVEMENT=0.01
+NEWS_TTL_MINUTES=20
 ```
 
 **3. Start the application**
@@ -330,11 +372,30 @@ Open **http://127.0.0.1:8010**. Register to use the user dashboard, or sign in w
 python EDA/run_freight_eda.py                          # regenerate EDA reports
 python -m Backend.ml.generate_datasets                 # regenerate simulated data
 python -m Backend.ml.train_model --allow-synthetic     # retrain models
-python -m Backend.tests.test_acceptance                # run tests (server must be running)
+python -m Backend.tests.test_acceptance                # run the 15 acceptance tests (server must be running)
 ```
 
 > 🔒 Change the default owner password and JWT secret before any shared deployment.
 > 📌 `scikit-learn==1.8.0` is pinned because the shipped model file was trained with it.
+
+---
+
+## 🎯 Prediction Module (core of the project)
+
+**What the user enters** (dashboard tab *Freight Cost Predictor*):
+
+| Field | Meaning |
+|---|---|
+| Origin, destination port, distance (nm) | One of 6 origins and 6 East Coast ports (Paradip, Visakhapatnam, Krishnapatnam, Gangavaram, Haldia, Chennai/Ennore) |
+| Cargo type | Thermal coal, Coking coal or Other dry bulk |
+| Tonnage (t) and annual volume (t) | Size of this shipment and yearly total (needed for COA) |
+| Vessel type, charter type | The user's own pick, compared against the recommendation |
+| Shipment month | Used for seasonality and the lagged market data |
+| Profile | Lowest cost, Lowest risk, Balanced or Auto (the RL agent chooses) |
+| BDI, USD/INR | Optional market overrides |
+| Optional limits | Required arrival date, max budget (USD/t), max delay risk (%), cargo grade, procurement price |
+
+**What happens next:** the system builds market context using only data published before the shipment month, scores 4 vessels × 3 charter types (Voyage, Time, COA) with the trained models, removes infeasible options (port size limit, more than 4 liftings, COA with fewer than 3 liftings a year), applies the user's limits, ranks the rest by the chosen profile, and returns cost with an 80% range, transit days, delay risk, badges, a Shapley explanation and warnings.
 
 ---
 
@@ -382,6 +443,3 @@ python -m Backend.tests.test_acceptance                # run tests (server must 
 FreightX AI turns scattered market and operational data into a practical decision tool for overseas bulk-cargo procurement. The team built the full chain: data preparation, validation, EDA, leakage-safe features, seven prediction models with calibrated intervals, exact explanations, a constraint-aware recommender, a safe reinforcement learning loop, a retrieval-based assistant and a secure web application with reporting. With real freight records and live feeds, the same pipeline can be retrained without redesign.
 
 ---
-
-
-
